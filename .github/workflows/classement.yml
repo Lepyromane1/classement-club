@@ -19,10 +19,21 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r requirements.txt
-      - run: python update.py
+      - name: Classement
+        run: python update.py
         env:
           DISCORD_TOKEN: ${{ secrets.DISCORD_TOKEN }}
           BRAWL_API_KEY: ${{ secrets.BRAWL_API_KEY }}
           CLUB_TAG: ${{ secrets.CLUB_TAG }}
           CHANNEL_ID: ${{ secrets.CHANNEL_ID }}
           API_BASE: ${{ secrets.API_BASE }}
+      - name: Membres Discord et club
+        if: always()
+        run: python membres.py
+        env:
+          DISCORD_TOKEN: ${{ secrets.DISCORD_TOKEN }}
+          BRAWL_API_KEY: ${{ secrets.BRAWL_API_KEY }}
+          CLUB_TAG: ${{ secrets.CLUB_TAG }}
+          API_BASE: ${{ secrets.API_BASE }}
+          GUILD_ID: ${{ secrets.GUILD_ID }}
+          REPORT_CHANNEL_ID: ${{ secrets.REPORT_CHANNEL_ID }}
