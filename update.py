@@ -8,8 +8,8 @@ from urllib.parse import quote
 
 import aiohttp
 
-DISCORD_TOKEN = os.environ["DISCORD_TOKEN"]
-BRAWL_API_KEY = os.environ["BRAWL_API_KEY"]
+DISCORD_TOKEN = os.environ["DISCORD_TOKEN"].strip().strip('"').removeprefix("Bot ").strip()
+BRAWL_API_KEY = os.environ["BRAWL_API_KEY"].strip().strip('"')
 CLUB_TAG = os.environ["CLUB_TAG"].strip().upper().replace("#", "")
 CHANNEL_ID = os.environ["CHANNEL_ID"].strip()
 API = os.getenv("API_BASE") or "https://api.brawlstars.com/v1"
