@@ -1,9 +1,9 @@
 {
- "date": "2026-12-21",
+ "date": "2026-12-22",
  "players": {
   "#QP9Q8Q8RL": {
    "name": "Solo🤍hernes",
-   "trophies": 123802
+   "trophies": 123830
   },
   "#8R22YPVLP": {
    "name": "PBT |Ωmega🍃",
@@ -15,7 +15,7 @@
   },
   "#2UGGLUJQJ": {
    "name": "博|Cⱥ͢͢͢l⚠ ㊝ᴾᴿᴼ",
-   "trophies": 105966
+   "trophies": 106018
   },
   "#LJ8G0JJV9": {
    "name": "sasuke du bled",
@@ -23,7 +23,7 @@
   },
   "#L2C8L9VCQ": {
    "name": "CM | Jonさ💙",
-   "trophies": 99017
+   "trophies": 99039
   },
   "#9YUYC8V89": {
    "name": "esprit24",
@@ -39,11 +39,11 @@
   },
   "#LQVCR002J": {
    "name": "SK|natsu",
-   "trophies": 96411
+   "trophies": 96405
   },
   "#29C0JCU2U": {
    "name": "Albania🇦🇱🐝💙",
-   "trophies": 96054
+   "trophies": 96078
   },
   "#YGRV2CRJ2": {
    "name": "naBLi",
@@ -51,7 +51,7 @@
   },
   "#2GUL0CY0Y": {
    "name": "Lucabew",
-   "trophies": 94338
+   "trophies": 94393
   },
   "#QPY0J9QCL": {
    "name": "Bulbi",
@@ -59,7 +59,7 @@
   },
   "#Q8Q8GVJ2Q": {
    "name": "azertyqjb",
-   "trophies": 91442
+   "trophies": 91479
   },
   "#2QGP02VJ0U": {
    "name": "The Alchemist",
@@ -67,15 +67,15 @@
   },
   "#JJ8GPQ8UU": {
    "name": "HD|Noctyx",
-   "trophies": 88740
+   "trophies": 88800
   },
   "#2QLRV8J08V": {
    "name": "FUT|gabi",
-   "trophies": 84466
+   "trophies": 84476
   },
   "#28LR9PJL98": {
    "name": "廾回尺亡尺凵メ",
-   "trophies": 84377
+   "trophies": 84500
   },
   "#PG9UUU2CV": {
    "name": "NAM|ninja",
@@ -83,7 +83,7 @@
   },
   "#2QY20QYU2L": {
    "name": "tony",
-   "trophies": 81929
+   "trophies": 81907
   },
   "#Q00JYJUJJ": {
    "name": "El Cancre",
@@ -95,19 +95,15 @@
   },
   "#Y9PLLYVV": {
    "name": "Jacko",
-   "trophies": 77306
+   "trophies": 77303
   },
   "#PQURRV8Y8": {
    "name": "BLH | Ezyou",
-   "trophies": 75572
+   "trophies": 75580
   },
   "#YQL9CL0GC": {
    "name": "Dendrobat Bleu",
    "trophies": 73732
-  },
-  "#2QYY2QU0Q2": {
-   "name": "darlix👀",
-   "trophies": 73675
   },
   "#8U22CGYU0": {
    "name": "gz¥|🐉",
@@ -115,8 +111,24 @@
   },
   "#29U89VYQR": {
    "name": "PKT|Pyro 🔥",
-   "trophies": 53819
+   "trophies": 54265
   }
  },
- "yesterday": null
+ "yesterday": {
+  "date": "2026-12-21",
+  "top": [
+   [
+    "PKT|Pyro 🔥",
+    446
+   ],
+   [
+    "廾回尺亡尺凵メ",
+    123
+   ],
+   [
+    "HD|Noctyx",
+    60
+   ]
+  ]
+ }
 }
