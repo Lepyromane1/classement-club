@@ -5,7 +5,7 @@ import os
 import sys
 from datetime import datetime, timezone
 from zoneinfo import ZoneInfo
-
+from urllib.parse import quote
 import aiohttp
 
 DISCORD = "https://discord.com/api/v10"
@@ -86,6 +86,19 @@ async def main():
             if r.status != 200:
                 sys.exit(f"[API] {r.status}: {await r.text()}")
             members = (await r.json())["members"]
+
+        sem = asyncio.Semaphore(5)
+
+        async def fresh(m):
+            async with sem:
+                async with session.get(
+                    f"{api}/players/{quote(m['tag'], safe='')}",
+                    headers={"Authorization": f"Bearer {brawl_key}"},
+                ) as rp:
+                    if rp.status == 200:
+                        m["trophies"] = (await rp.json())["trophies"]
+
+        await asyncio.gather(*(fresh(m) for m in members))
 
         baseline = None
         if os.path.exists(BASELINE_FILE):
