@@ -64,6 +64,16 @@ async def build_embed(session):
     club = await brawl_get(session, f"/clubs/%23{CLUB_TAG}")
     if not club:
         sys.exit("Impossible de récupérer le club (clé API, IP/proxy ou tag ?)")
+    
+    sem_p = asyncio.Semaphore(5)
+
+    async def fresh(m):
+        async with sem_p:
+            data = await brawl_get(session, f"/players/{quote(m['tag'], safe='')}")
+        if data:
+            m["trophies"] = data["trophies"]
+
+    await asyncio.gather(*(fresh(m) for m in club["members"]))
     members = sorted(club["members"], key=lambda m: m["trophies"], reverse=True)
     sem = asyncio.Semaphore(5)
     inactivity = await asyncio.gather(
