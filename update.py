@@ -15,12 +15,19 @@ CHANNEL_ID = os.environ["CHANNEL_ID"].strip()
 API = os.getenv("API_BASE") or "https://api.brawlstars.com/v1"
 DISCORD = "https://discord.com/api/v10"
 
+# Pays pour le classement national des clubs (code à 2 lettres : FR, BE, CH, CA...)
+COUNTRY = "FR"
+
 ROLES = {"president": "👑", "vicePresident": "⭐", "senior": "🔹", "member": "▫️"}
 MEDALS = {1: "🥇", 2: "🥈", 3: "🥉"}
 DISCORD_HEADERS = {
     "Authorization": f"Bot {DISCORD_TOKEN}",
     "User-Agent": "DiscordBot (club-ranking, 1.0)",
 }
+
+
+def fmt(n):
+    return f"{n:,}".replace(",", " ")
 
 
 async def brawl_get(session, path):
@@ -60,11 +67,50 @@ def activity_label(days):
     return f"🔴 {d} j"
 
 
+async def club_rank(session, scope):
+    """Position du club dans le top 200 des clubs (scope = code pays ou 'global')."""
+    data = await brawl_get(session, f"/rankings/{scope}/clubs?limit=200")
+    items = (data or {}).get("items") or []
+    if not items:
+        return None
+    for i, c in enumerate(items):
+        if c["tag"].lstrip("#").upper() == CLUB_TAG:
+            return {
+                "rank": c.get("rank", i + 1),
+                "mine": c,
+                "above": items[i - 1] if i > 0 else None,
+                "below": items[i + 1] if i + 1 < len(items) else None,
+            }
+    return {"rank": None, "last": items[-1]}
+
+
+def rank_text(label, res, show_missing):
+    if res is None:
+        return None
+    if res["rank"] is None:
+        if not show_missing:
+            return None
+        return f"{label} : hors du top 200 (le 200ᵉ a {fmt(res['last']['trophies'])} 🏆)"
+    text = f"{label} : **#{res['rank']}**"
+    mine = res["mine"]["trophies"]
+    if res["above"]:
+        text += f" · à {fmt(res['above']['trophies'] - mine)} 🏆 du #{res['rank'] - 1}"
+    if res["below"]:
+        text += f" · {fmt(mine - res['below']['trophies'])} 🏆 d'avance sur #{res['rank'] + 1}"
+    return text
+
+
+def flag(code):
+    if len(code) == 2 and code.isalpha():
+        return "".join(chr(0x1F1E6 + ord(c) - 65) for c in code.upper())
+    return "🏳️"
+
+
 async def build_embed(session):
     club = await brawl_get(session, f"/clubs/%23{CLUB_TAG}")
     if not club:
         sys.exit("Impossible de récupérer le club (clé API, IP/proxy ou tag ?)")
-    
+
     sem_p = asyncio.Semaphore(5)
 
     async def fresh(m):
@@ -76,25 +122,35 @@ async def build_embed(session):
     await asyncio.gather(*(fresh(m) for m in club["members"]))
     members = sorted(club["members"], key=lambda m: m["trophies"], reverse=True)
     sem = asyncio.Semaphore(5)
-    inactivity = await asyncio.gather(
-        *(days_inactive(session, sem, m["tag"]) for m in members)
+    inactivity, national, world = await asyncio.gather(
+        asyncio.gather(*(days_inactive(session, sem, m["tag"]) for m in members)),
+        club_rank(session, COUNTRY),
+        club_rank(session, "global"),
     )
+
     lines = []
     for i, (m, d) in enumerate(zip(members, inactivity), start=1):
         rank = MEDALS.get(i, f"`{i:>2}.`")
         role = ROLES.get(m["role"], "▫️")
         profile = f"https://brawlify.com/stats/profile/{m['tag'].lstrip('#')}"
-        trophies = f"{m['trophies']:,}".replace(",", " ")
-        lines.append(f"{rank} {role} [{m['name']}]({profile}) — 🏆 **{trophies}** — {activity_label(d)}")
-    club_trophies = f"{club['trophies']:,}".replace(",", " ")
+        lines.append(
+            f"{rank} {role} [{m['name']}]({profile}) — 🏆 **{fmt(m['trophies'])}** — {activity_label(d)}"
+        )
+
+    club_lines = [f"🏆 {fmt(club['trophies'])} trophées · 👥 {len(members)}/30"]
+    for text in (
+        rank_text(f"{flag(COUNTRY)} {COUNTRY}", national, show_missing=True),
+        rank_text("🌍 Monde", world, show_missing=False),
+    ):
+        if text:
+            club_lines.append(text)
+
     return {
         "title": f"🏅 {club['name']} — Classement",
         "description": "\n".join(lines),
         "color": 0xF1C40F,
         "timestamp": datetime.now(timezone.utc).isoformat(),
-        "fields": [
-            {"name": "Club", "value": f"🏆 {club_trophies} trophées · 👥 {len(members)}/30"}
-        ],
+        "fields": [{"name": "Club", "value": "\n".join(club_lines)}],
         "footer": {"text": "Mise à jour auto · 🟢 actif  🟠 2-6 j  🔴 7 j+"},
     }
 
@@ -129,4 +185,5 @@ async def main():
             print("Nouveau message posté.")
 
 
-asyncio.run(main())
+if __name__ == "__main__":
+    asyncio.run(main())
