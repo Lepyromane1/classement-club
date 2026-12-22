@@ -49,6 +49,14 @@ jobs:
           CLUB_TAG: ${{ secrets.CLUB_TAG }}
           API_BASE: ${{ secrets.API_BASE }}
           PROGRESS_CHANNEL_ID: ${{ secrets.PROGRESS_CHANNEL_ID }}
+      - name: Rotation des événements
+        if: always()
+        run: python rotation.py
+        env:
+          DISCORD_TOKEN: ${{ secrets.DISCORD_TOKEN }}
+          BRAWL_API_KEY: ${{ secrets.BRAWL_API_KEY }}
+          API_BASE: ${{ secrets.API_BASE }}
+          EVENTS_CHANNEL_ID: ${{ secrets.EVENTS_CHANNEL_ID }}
       - name: Sauvegarder la base de départ
         if: always()
         run: |
