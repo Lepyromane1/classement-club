@@ -1,13 +1,21 @@
 {
- "date": "2026-12-22",
+ "date": "2026-12-23",
  "players": {
+  "#28J828LU0": {
+   "name": "Louloute",
+   "trophies": 141290
+  },
+  "#J8YJLVPPY": {
+   "name": "MaitreWallace🛸",
+   "trophies": 136702
+  },
   "#QP9Q8Q8RL": {
    "name": "Solo🤍hernes",
-   "trophies": 123830
+   "trophies": 123987
   },
   "#8R22YPVLP": {
    "name": "PBT |Ωmega🍃",
-   "trophies": 115326
+   "trophies": 115360
   },
   "#GUCP0CJPG": {
    "name": "⛩️ TKNL ⛩️",
@@ -25,21 +33,17 @@
    "name": "CM | Jonさ💙",
    "trophies": 99039
   },
-  "#9YUYC8V89": {
-   "name": "esprit24",
-   "trophies": 98945
-  },
   "#20C09882J": {
    "name": "PKT | Viper®🎋",
    "trophies": 98795
   },
   "#G2R0VC8Y": {
    "name": "JAH RAS7AFARY",
-   "trophies": 97425
+   "trophies": 97437
   },
   "#LQVCR002J": {
    "name": "SK|natsu",
-   "trophies": 96405
+   "trophies": 96426
   },
   "#29C0JCU2U": {
    "name": "Albania🇦🇱🐝💙",
@@ -51,11 +55,15 @@
   },
   "#2GUL0CY0Y": {
    "name": "Lucabew",
-   "trophies": 94393
+   "trophies": 94596
   },
   "#QPY0J9QCL": {
    "name": "Bulbi",
    "trophies": 93345
+  },
+  "#2GVJVVPCRQ": {
+   "name": "FUT|killez🕊",
+   "trophies": 93138
   },
   "#Q8Q8GVJ2Q": {
    "name": "azertyqjb",
@@ -63,31 +71,31 @@
   },
   "#2QGP02VJ0U": {
    "name": "The Alchemist",
-   "trophies": 89547
+   "trophies": 89611
   },
   "#JJ8GPQ8UU": {
    "name": "HD|Noctyx",
-   "trophies": 88800
-  },
-  "#2QLRV8J08V": {
-   "name": "FUT|gabi",
-   "trophies": 84476
+   "trophies": 88810
   },
   "#28LR9PJL98": {
    "name": "廾回尺亡尺凵メ",
    "trophies": 84500
   },
+  "#2QLRV8J08V": {
+   "name": "FUT|gabi",
+   "trophies": 84476
+  },
   "#PG9UUU2CV": {
    "name": "NAM|ninja",
-   "trophies": 83877
+   "trophies": 83892
   },
   "#2QY20QYU2L": {
    "name": "tony",
-   "trophies": 81907
+   "trophies": 81980
   },
   "#Q00JYJUJJ": {
    "name": "El Cancre",
-   "trophies": 80414
+   "trophies": 80434
   },
   "#P22YPLU8Y": {
    "name": "prime astrox💫",
@@ -99,47 +107,31 @@
   },
   "#PQURRV8Y8": {
    "name": "BLH | Ezyou",
-   "trophies": 75580
+   "trophies": 75591
   },
   "#YQL9CL0GC": {
    "name": "Dendrobat Bleu",
-   "trophies": 73732
-  },
-  "#8U22CGYU0": {
-   "name": "gz¥|🐉",
-   "trophies": 71099
+   "trophies": 73727
   },
   "#29U89VYQR": {
    "name": "PKT|Pyro 🔥",
-   "trophies": 54265
-  },
-  "#J8YJLVPPY": {
-   "name": "MaitreWallace🛸",
-   "trophies": 136407
-  },
-  "#2GVJVVPCRQ": {
-   "name": "FUT|killez🕊",
-   "trophies": 93138
-  },
-  "#28J828LU0": {
-   "name": "Louloute",
-   "trophies": 141290
+   "trophies": 54557
   }
  },
  "yesterday": {
-  "date": "2026-12-21",
+  "date": "2026-12-22",
   "top": [
    [
+    "MaitreWallace🛸",
+    295
+   ],
+   [
     "PKT|Pyro 🔥",
-    446
+    292
    ],
    [
-    "廾回尺亡尺凵メ",
-    123
-   ],
-   [
-    "HD|Noctyx",
-    60
+    "Lucabew",
+    203
    ]
   ]
  }
