@@ -10,16 +10,24 @@ import aiohttp
 DISCORD = "https://discord.com/api/v10"
 TITLE = "🗓️ Rotation des événements"
 
+# mode API : (emoji, nom français)
 MODES = {
-    "gemGrab": "Razzia de gemmes",
-    "brawlBall": "Brawlball",
-    "heist": "Braquage",
-    "bounty": "Chasse à l'étoile",
-    "hotZone": "Zone réservée",
-    "knockout": "Hors-jeu",
-    "soloShowdown": "Survivant (solo)",
-    "duoShowdown": "Survivant (duo)",
-    "showdown": "Survivant",
+    "gemGrab": ("💎", "Razzia de gemmes"),
+    "brawlBall": ("⚽", "Brawlball"),
+    "heist": ("💰", "Braquage"),
+    "bounty": ("⭐", "Chasse à l'étoile"),
+    "hotZone": ("🔥", "Zone réservée"),
+    "knockout": ("🥊", "Hors-jeu"),
+    "soloShowdown": ("💀", "Survivant (solo)"),
+    "duoShowdown": ("💀", "Survivant (duo)"),
+    "showdown": ("💀", "Survivant"),
+    "basketBrawl": ("🏀", "Basket Brawl"),
+    "volleyBrawl": ("🏐", "Volley Brawl"),
+    "payload": ("🚚", "Convoi"),
+    "wipeout": ("⚔️", "Anéantissement"),
+    "bossFight": ("👹", "Combat de boss"),
+    "roboRumble": ("🤖", "Robo Rumble"),
+    "bigGame": ("🐘", "Gros Brawler"),
 }
 
 
@@ -27,21 +35,27 @@ def parse_time(s):
     return datetime.strptime(s, "%Y%m%dT%H%M%S.%fZ").replace(tzinfo=timezone.utc)
 
 
-def mode_label(mode):
+def mode_info(mode):
     if mode in MODES:
         return MODES[mode]
-    # "basketBrawl" -> "Basket Brawl" (nom anglais si inconnu)
-    return re.sub(r"(?<!^)(?=[A-Z])", " ", mode or "?").capitalize()
+    pretty = re.sub(r"(?<!^)(?=[A-Z])", " ", mode or "?").capitalize()
+    return "🎮", pretty
 
 
-def event_line(item):
+def event_field(item, upcoming):
     ev = item.get("event", {})
-    line = f"**{mode_label(ev.get('mode'))}** — {ev.get('map') or '?'}"
+    emoji, name = mode_info(ev.get("mode"))
+    lines = [f"📍 {ev.get('map') or '?'}"]
     mods = ev.get("modifiers") or []
     if mods:
-        line += f" · ✨ {', '.join(str(m) for m in mods)}"
-    end = int(parse_time(item["endTime"]).timestamp())
-    return f"{line}\n⏳ fin <t:{end}:R>"
+        lines.append(f"✨ {', '.join(str(m) for m in mods)}")
+    if upcoming:
+        start = int(parse_time(item["startTime"]).timestamp())
+        lines.append(f"⏳ début <t:{start}:R>")
+    else:
+        end = int(parse_time(item["endTime"]).timestamp())
+        lines.append(f"⏳ fin <t:{end}:R>")
+    return {"name": f"{emoji}  {name}", "value": "\n".join(lines) + "\n\u200b", "inline": False}
 
 
 def build_embed(events, now):
@@ -50,21 +64,19 @@ def build_embed(events, now):
     current.sort(key=lambda e: e.get("slotId", 0))
     upcoming.sort(key=lambda e: parse_time(e["startTime"]))
 
-    embed = {
+    fields = [event_field(e, False) for e in current]
+    if upcoming:
+        fields.append({"name": "━━━━━━━━━━━━━━━━", "value": "🔜 **À venir**\n\u200b", "inline": False})
+        fields += [event_field(e, True) for e in upcoming]
+
+    return {
         "title": TITLE,
+        "description": "🟢 **En cours**\n\u200b" if current else "Aucun événement en cours.",
         "color": 0x9B59B6,
         "timestamp": now.isoformat(),
+        "fields": fields[:25],
         "footer": {"text": "Mise à jour automatique"},
     }
-    embed["description"] = (
-        "\n\n".join(event_line(e) for e in current)[:4000] if current else "Aucun événement en cours."
-    )
-    if upcoming:
-        text = "\n\n".join(
-            f"{event_line(e)}".replace("⏳ fin", "⏳ fin") for e in upcoming
-        )
-        embed["fields"] = [{"name": "🔜 À venir", "value": text[:1000]}]
-    return embed
 
 
 async def main():
