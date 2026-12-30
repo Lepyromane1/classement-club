@@ -1,13 +1,13 @@
 {
- "date": "2026-12-30",
+ "date": "2026-12-31",
  "players": {
   "#28J828LU0": {
    "name": "Louloute",
-   "trophies": 141614
+   "trophies": 141852
   },
   "#J8YJLVPPY": {
    "name": "MaitreWallace🛸",
-   "trophies": 137841
+   "trophies": 137811
   },
   "#8R22YPVLP": {
    "name": "PBT |Ωmega🍃",
@@ -27,7 +27,7 @@
   },
   "#LJ8G0JJV9": {
    "name": "sasuke du bled",
-   "trophies": 104384
+   "trophies": 104376
   },
   "#20C09882J": {
    "name": "PKT | Viper®🎋",
@@ -39,19 +39,19 @@
   },
   "#G2R0VC8Y": {
    "name": "JAH RAS7AFARY",
-   "trophies": 98338
+   "trophies": 98339
+  },
+  "#2GUL0CY0Y": {
+   "name": "Lucabew",
+   "trophies": 97180
   },
   "#29C0JCU2U": {
    "name": "Albania🇦🇱🐝💙",
    "trophies": 96653
   },
-  "#2GUL0CY0Y": {
-   "name": "Lucabew",
-   "trophies": 96657
-  },
   "#LQVCR002J": {
    "name": "SK|natsu",
-   "trophies": 96433
+   "trophies": 96447
   },
   "#YGRV2CRJ2": {
    "name": "naBLi",
@@ -63,11 +63,11 @@
   },
   "#2GVJVVPCRQ": {
    "name": "FUT|killez🕊",
-   "trophies": 94099
+   "trophies": 94126
   },
   "#QPY0J9QCL": {
    "name": "Bulbi",
-   "trophies": 93519
+   "trophies": 94059
   },
   "#Q8Q8GVJ2Q": {
    "name": "azertyqjb",
@@ -75,15 +75,15 @@
   },
   "#2QGP02VJ0U": {
    "name": "The Alchemist",
-   "trophies": 90324
+   "trophies": 90574
   },
   "#JJ8GPQ8UU": {
    "name": "HD|Noctyx",
-   "trophies": 89152
+   "trophies": 89208
   },
   "#28LR9PJL98": {
    "name": "廾回尺亡尺凵メ",
-   "trophies": 86843
+   "trophies": 86855
   },
   "#2QLRV8J08V": {
    "name": "FUT|gabi",
@@ -91,15 +91,19 @@
   },
   "#LYLUQG0L8": {
    "name": "Zkydo",
-   "trophies": 84846
+   "trophies": 84950
   },
   "#PR9LL8CYL": {
    "name": "Yacine",
-   "trophies": 84481
+   "trophies": 84565
   },
   "#PG9UUU2CV": {
    "name": "NAM|ninja",
    "trophies": 84092
+  },
+  "#9GRV0LLJQ": {
+   "name": "RAPACE3",
+   "trophies": 81305
   },
   "#Q00JYJUJJ": {
    "name": "El Cancre",
@@ -115,27 +119,23 @@
   },
   "#29U89VYQR": {
    "name": "PKT|Pyro 🔥",
-   "trophies": 55170
-  },
-  "#9GRV0LLJQ": {
-   "name": "RAPACE3",
-   "trophies": 80882
+   "trophies": 55543
   }
  },
  "yesterday": {
-  "date": "2026-12-29",
+  "date": "2026-12-30",
   "top": [
    [
+    "Bulbi",
+    540
+   ],
+   [
     "Lucabew",
-    579
+    523
    ],
    [
-    "廾回尺亡尺凵メ",
-    415
-   ],
-   [
-    "Zkydo",
-    403
+    "RAPACE3",
+    423
    ]
   ]
  }
