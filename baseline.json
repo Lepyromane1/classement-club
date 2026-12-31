@@ -1,37 +1,33 @@
 {
- "date": "2026-12-31",
+ "date": "2027-01-01",
  "players": {
   "#28J828LU0": {
    "name": "Louloute",
-   "trophies": 141852
+   "trophies": 141992
   },
   "#J8YJLVPPY": {
    "name": "MaitreWallace🛸",
-   "trophies": 137811
+   "trophies": 138169
   },
   "#8R22YPVLP": {
    "name": "PBT |Ωmega🍃",
-   "trophies": 116196
+   "trophies": 116337
   },
   "#QU8PY2QV9": {
    "name": "ςℎ𝒂𝓂℘𝕚є⇝☘️",
-   "trophies": 108272
+   "trophies": 108366
   },
   "#GUCP0CJPG": {
    "name": "⛩️ TKNL ⛩️",
    "trophies": 106265
   },
-  "#2UGGLUJQJ": {
-   "name": "博|Cⱥ͢͢͢l⚠ ㊝ᴾᴿᴼ",
-   "trophies": 106033
-  },
   "#LJ8G0JJV9": {
    "name": "sasuke du bled",
-   "trophies": 104376
+   "trophies": 104629
   },
   "#20C09882J": {
    "name": "PKT | Viper®🎋",
-   "trophies": 99148
+   "trophies": 99316
   },
   "#L2C8L9VCQ": {
    "name": "CM | Jonさ💙",
@@ -39,11 +35,11 @@
   },
   "#G2R0VC8Y": {
    "name": "JAH RAS7AFARY",
-   "trophies": 98339
+   "trophies": 98372
   },
   "#2GUL0CY0Y": {
    "name": "Lucabew",
-   "trophies": 97180
+   "trophies": 97775
   },
   "#29C0JCU2U": {
    "name": "Albania🇦🇱🐝💙",
@@ -51,19 +47,15 @@
   },
   "#LQVCR002J": {
    "name": "SK|natsu",
-   "trophies": 96447
+   "trophies": 96499
   },
   "#YGRV2CRJ2": {
    "name": "naBLi",
-   "trophies": 94878
+   "trophies": 94989
   },
   "#VV29L828G": {
    "name": "ZETA]NBT💫",
-   "trophies": 94479
-  },
-  "#2GVJVVPCRQ": {
-   "name": "FUT|killez🕊",
-   "trophies": 94126
+   "trophies": 94531
   },
   "#QPY0J9QCL": {
    "name": "Bulbi",
@@ -71,31 +63,31 @@
   },
   "#Q8Q8GVJ2Q": {
    "name": "azertyqjb",
-   "trophies": 92104
+   "trophies": 92118
   },
   "#2QGP02VJ0U": {
    "name": "The Alchemist",
-   "trophies": 90574
+   "trophies": 90634
   },
   "#JJ8GPQ8UU": {
    "name": "HD|Noctyx",
-   "trophies": 89208
+   "trophies": 89417
   },
   "#28LR9PJL98": {
    "name": "廾回尺亡尺凵メ",
-   "trophies": 86855
+   "trophies": 87089
   },
   "#2QLRV8J08V": {
    "name": "FUT|gabi",
-   "trophies": 85293
+   "trophies": 85312
   },
   "#LYLUQG0L8": {
    "name": "Zkydo",
-   "trophies": 84950
+   "trophies": 85131
   },
   "#PR9LL8CYL": {
    "name": "Yacine",
-   "trophies": 84565
+   "trophies": 84694
   },
   "#PG9UUU2CV": {
    "name": "NAM|ninja",
@@ -103,11 +95,11 @@
   },
   "#9GRV0LLJQ": {
    "name": "RAPACE3",
-   "trophies": 81305
+   "trophies": 81420
   },
   "#Q00JYJUJJ": {
    "name": "El Cancre",
-   "trophies": 80800
+   "trophies": 81109
   },
   "#Y9PLLYVV": {
    "name": "Jacko",
@@ -115,27 +107,27 @@
   },
   "#PQURRV8Y8": {
    "name": "BLH | Ezyou",
-   "trophies": 76320
+   "trophies": 76386
   },
   "#29U89VYQR": {
    "name": "PKT|Pyro 🔥",
-   "trophies": 55543
+   "trophies": 55816
   }
  },
  "yesterday": {
-  "date": "2026-12-30",
+  "date": "2026-12-31",
   "top": [
    [
-    "Bulbi",
-    540
-   ],
-   [
     "Lucabew",
-    523
+    595
    ],
    [
-    "RAPACE3",
-    423
+    "MaitreWallace🛸",
+    358
+   ],
+   [
+    "El Cancre",
+    309
    ]
   ]
  }
