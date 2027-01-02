@@ -99,6 +99,12 @@ Par exemple :
 python update.py
 ```
 
+## 📖 Tutoriel d'utilisation
+
+Consultez le [tutoriel d'utilisation](docs/tutoriel.md) pour configurer Discord
+et GitHub Actions, lancer une première mise à jour et résoudre les problèmes
+courants.
+
 ## ⚙️ Automatisation avec GitHub Actions
 
 Le projet utilise GitHub Actions pour automatiser certaines tâches.
