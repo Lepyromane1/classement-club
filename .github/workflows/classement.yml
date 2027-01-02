@@ -1,0 +1,72 @@
+name: Classement club
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: classement
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Classement
+        run: python update.py
+        env:
+          DISCORD_TOKEN: ${{ secrets.DISCORD_TOKEN }}
+          BRAWL_API_KEY: ${{ secrets.BRAWL_API_KEY }}
+          CLUB_TAG: ${{ secrets.CLUB_TAG }}
+          CHANNEL_ID: ${{ secrets.CHANNEL_ID }}
+          API_BASE: ${{ secrets.API_BASE }}
+      - name: Membres Discord et club
+        if: always()
+        run: python membres.py
+        env:
+          DISCORD_TOKEN: ${{ secrets.DISCORD_TOKEN }}
+          BRAWL_API_KEY: ${{ secrets.BRAWL_API_KEY }}
+          CLUB_TAG: ${{ secrets.CLUB_TAG }}
+          API_BASE: ${{ secrets.API_BASE }}
+          GUILD_ID: ${{ secrets.GUILD_ID }}
+          REPORT_CHANNEL_ID: ${{ secrets.REPORT_CHANNEL_ID }}
+      - name: Progression du jour
+        if: always()
+        run: python progression.py
+        env:
+          DISCORD_TOKEN: ${{ secrets.DISCORD_TOKEN }}
+          BRAWL_API_KEY: ${{ secrets.BRAWL_API_KEY }}
+          CLUB_TAG: ${{ secrets.CLUB_TAG }}
+          API_BASE: ${{ secrets.API_BASE }}
+          PROGRESS_CHANNEL_ID: ${{ secrets.PROGRESS_CHANNEL_ID }}
+      - name: Rotation des événements
+        if: always()
+        run: python rotation.py
+        env:
+          DISCORD_TOKEN: ${{ secrets.DISCORD_TOKEN }}
+          BRAWL_API_KEY: ${{ secrets.BRAWL_API_KEY }}
+          API_BASE: ${{ secrets.API_BASE }}
+          EVENTS_CHANNEL_ID: ${{ secrets.EVENTS_CHANNEL_ID }}
+      - name: Sauvegarder la base de départ
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add baseline.json || true
+          if git diff --cached --quiet; then
+            echo "Rien à sauvegarder"
+          else
+            git commit -m "Mise à jour de la base de départ"
+            git pull --rebase
+            git push
+          fi

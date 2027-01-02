@@ -1,0 +1,28 @@
+name: Classement club
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: classement
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python update.py
+        env:
+          DISCORD_TOKEN: ${{ secrets.DISCORD_TOKEN }}
+          BRAWL_API_KEY: ${{ secrets.BRAWL_API_KEY }}
+          CLUB_TAG: ${{ secrets.CLUB_TAG }}
+          CHANNEL_ID: ${{ secrets.CHANNEL_ID }}
+          API_BASE: ${{ secrets.API_BASE }}
