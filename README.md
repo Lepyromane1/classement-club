@@ -1,0 +1,1 @@
+Classement-club permet d'accéder à différentes données sur le jeu Braw Star tel que les trophées gagnées en 1 journée , le classement de votre club, savoir qui est sur votre serveur discord ainsi que le roulement des cartes
